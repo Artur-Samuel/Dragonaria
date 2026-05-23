@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dragonária</title>
+<link rel="icon" type="image/png" href="imgs/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════
+   DRAGONÁRIA — Main Stylesheet
+   ══════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d1a;
+  --bg2: #13132a;
+  --bg3: #1a1a35;
+  --surface: #1e1e3a;
+  --surface2: #252548;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #e8e6ff;
+  --text2: #9b99cc;
+  --text3: #5c5a88;
+  --accent: #c45a2a;
+  --accent2: #e87040;
+  --gold: #d4a740;
+
+  --c-fire: #D85A30;   --c-fire-bg: rgba(216,90,48,0.15);
+  --c-water: #378ADD;  --c-water-bg: rgba(55,138,221,0.15);
+  --c-nature: #639922; --c-nature-bg: rgba(99,153,34,0.15);
+  --c-electric: #BA7517; --c-electric-bg: rgba(186,117,23,0.15);
+  --c-ice: #1D9E75;    --c-ice-bg: rgba(29,158,117,0.15);
+  --c-shadow: #534AB7; --c-shadow-bg: rgba(83,74,183,0.15);
+  --c-earth: #888780;  --c-earth-bg: rgba(136,135,128,0.15);
+  --c-metal: #B4B2A9;  --c-metal-bg: rgba(180,178,169,0.15);
+  --c-light: #BA7517;  --c-light-bg: rgba(186,117,23,0.12);
+  --c-poison: #639922; --c-poison-bg: rgba(99,153,34,0.15);
+
+  --r-common: #888780;
+  --r-uncommon: #639922;
+  --r-rare: #378ADD;
+  --r-epic: #534AB7;
+  --r-legendary: #D85A30;
+
+  --font-title: 'Cinzel', serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ══════════════ INTRO SCREEN ══════════════ */
+#screen-intro {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+#screen-intro.active {
+  display: flex;
+}
+
+.intro-bg {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, #2a1a40 0%, #0d0d1a 70%);
+}
+
+.intro-particles {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,200,100,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 70%, rgba(180,140,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 20%, rgba(100,200,255,0.3) 0%, transparent 100%),
+    radial-gradient(2px 2px at 40% 80%, rgba(255,160,80,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 60%, rgba(200,160,255,0.2) 0%, transparent 100%);
+}
+
+.intro-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3rem; padding: 2rem;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+.intro-logo { text-align: center; }
+
+.logo-dragon {
+  display: block; font-size: 80px; margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 30px rgba(216,90,48,0.6));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.intro-logo h1 {
+  font-family: var(--font-title);
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-shadow: 0 0 40px rgba(216,90,48,0.5);
+}
+
+.logo-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text2);
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+}
+
+.intro-form {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  min-width: 340px;
+}
+
+.form-label {
+  font-family: var(--font-title); font-size: 13px;
+  letter-spacing: 0.08em; color: var(--text2);
+  text-align: center;
+}
+
+.intro-form input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: var(--font-title); font-size: 15px;
+  color: var(--text);
+  text-align: center; letter-spacing: 0.05em;
+  outline: none; transition: border-color 0.2s;
+}
+.intro-form input:focus { border-color: var(--accent2); }
+.intro-form input::placeholder { color: var(--text3); }
+
+#btn-start {
+  width: 100%;
+  background: var(--accent);
+  border: none; border-radius: var(--radius-sm);
+  padding: 13px;
+  font-family: var(--font-title); font-size: 14px;
+  font-weight: 700; letter-spacing: 0.1em;
+  color: #fff; cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+#btn-start:hover { background: var(--accent2); transform: translateY(-1px); }
+#btn-start:active { transform: scale(0.98); }
+
+.intro-error { color: #ff6b6b; font-size: 13px; text-align: center; min-height: 18px; }
+
+/* ══════════════ MAIN SCREEN ══════════════ */
+#screen-main { background: var(--bg); }
+
+/* ── TOP BAR ── */
+.top-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 1.5rem;
+  height: 56px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 50;
+}
+
+.top-logo {
+  font-family: var(--font-title);
+  font-size: 18px; font-weight: 700;
+  color: var(--accent2);
+  letter-spacing: 0.05em;
+  margin-right: auto;
+}
+
+.top-player {
+  font-family: var(--font-title);
+  font-size: 12px; color: var(--text2);
+  letter-spacing: 0.06em;
+}
+
+.top-nav { display: flex; gap: 4px; }
+
+.nav-btn {
+  font-family: var(--font-title); font-size: 11px;
+  font-weight: 600; letter-spacing: 0.07em;
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid transparent;
+  background: transparent; color: var(--text2);
+  cursor: pointer; transition: all 0.15s;
+}
+.nav-btn:hover { color: var(--text); border-color: var(--border2); }
+.nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── TAB CONTENT ── */
+.tab-content { display: none; padding: 1.5rem; max-width: 960px; margin: 0 auto; }
+.tab-content.active { display: block; }
+.tab-title {
+  font-family: var(--font-title); font-size: 20px; font-weight: 700;
+  color: var(--text); margin-bottom: 1.5rem;
+}
+
+/* ── COLLECTION HUD ── */
+.collection-hud {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin-bottom: 1.25rem; flex-wrap: wrap;
+}
+.hud-left { display: flex; gap: 1rem; }
+.hud-stat {
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px 16px;
+}
+.hs-val { font-family: var(--font-title); font-size: 20px; font-weight: 700; color: var(--accent2); }
+.hs-lbl { font-size: 11px; color: var(--text2); letter-spacing: 0.06em; }
+
+.progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 160px; }
+.progress-bar { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--c-shadow)); border-radius: 3px; transition: width 0.4s ease; }
+.progress-pct { font-family: var(--font-title); font-size: 12px; color: var(--text2); min-width: 34px; }
+
+/* ── FILTERS ── */
+.filters { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.filter-btn {
+  font-family: var(--font-title); font-size: 11px; font-weight: 600;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--text2);
+  cursor: pointer; letter-spacing: 0.06em;
+  transition: all 0.15s;
+}
+.filter-btn:hover { color: var(--text); }
+.filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── DRAGON GRID ── */
+.dragon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.dragon-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s;
+  position: relative;
+}
+.dragon-card:hover { transform: translateY(-4px); border-color: var(--border2); }
+.dragon-card.locked { opacity: 0.55; }
+.dragon-card.locked:hover { transform: translateY(-2px); }
+
+.card-art {
+  height: 110px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 50px; position: relative; overflow: hidden;
+}
+.card-art-overlay {
+  position: absolute; inset: 0; opacity: 0.12;
+}
+
+.card-rarity-stripe { height: 3px; }
+
+.card-body { padding: 10px 12px 12px; }
+.card-name {
+  font-family: var(--font-title); font-size: 13px; font-weight: 700;
+  color: var(--text); letter-spacing: 0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-bottom: 5px;
+}
+.card-elements { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
+.elem-badge {
+  font-family: var(--font-title); font-size: 9px; font-weight: 600;
+  padding: 2px 7px; border-radius: 10px; letter-spacing: 0.04em;
+}
+.card-rarity {
+  font-family: var(--font-title); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; display: flex; align-items: center; gap: 4px;
+}
+.rarity-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.card-level {
+  position: absolute; top: 8px; left: 8px;
+  font-family: var(--font-title); font-size: 10px; font-weight: 700;
+  background: rgba(0,0,0,0.6); color: #fff;
+  padding: 2px 6px; border-radius: 10px; letter-spacing: 0.04em;
+}
+.lock-icon {
+  position: absolute; top: 8px; right: 8px;
+  color: rgba(255,255,255,0.5); font-size: 14px;
+}
+
+/* ══════════════ MODAL ══════════════ */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7); z-index: 100;
+  align-items: center; justify-content: center;
+  padding: 20px; overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  width: 100%; max-width: 440px;
+  overflow: hidden;
+  animation: pop 0.2s ease;
+}
+@keyframes pop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.modal-art {
+  height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.modal-emoji {
+  font-size: 78px; position: relative; z-index: 1;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+}
+.modal-art-glow {
+  position: absolute; inset: 0; opacity: 0.15;
+}
+
+.modal-body { padding: 18px 22px 22px; }
+
+.modal-header-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.modal-name {
+  font-family: var(--font-title); font-size: 22px; font-weight: 700;
+  color: var(--text); letter-spacing: 0.03em;
+}
+.modal-rarity {
+  font-family: var(--font-title); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 5px; margin-top: 4px;
+}
+
+.modal-level-badge {
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 6px 12px; flex-shrink: 0;
+}
+.mlb-val { font-family: var(--font-title); font-size: 20px; font-weight: 700; color: var(--gold); }
+.mlb-lbl { font-size: 10px; color: var(--text2); letter-spacing: 0.06em; }
+
+.modal-elements { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+
+.modal-desc {
+  font-family: var(--font-body); font-size: 14px; font-style: italic;
+  font-weight: 300; line-height: 1.65; color: var(--text2);
+  border-left: 2px solid var(--border2); padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-xp-bar { margin-bottom: 14px; }
+.xp-label-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text2); margin-bottom: 4px; font-family: var(--font-title); letter-spacing: 0.05em; }
+.xp-bar { height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.xp-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--surface2); border-radius: var(--radius-sm);
+  padding: 8px; text-align: center;
+}
+.stat-card-label {
+  font-family: var(--font-title); font-size: 9px; font-weight: 600;
+  color: var(--text2); letter-spacing: 0.07em; text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.stat-card-value {
+  font-family: var(--font-title); font-size: 17px; font-weight: 700; color: var(--text);
+}
+
+.attacks-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.attack-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.attack-type-badge {
+  font-family: var(--font-title); font-size: 9px; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px; letter-spacing: 0.05em;
+  flex-shrink: 0; margin-top: 2px;
+}
+.atk-damage { background: rgba(216,90,48,0.2); color: var(--c-fire); }
+.atk-effect { background: rgba(83,74,183,0.2); color: #a89fff; }
+.attack-info { flex: 1; }
+.attack-name {
+  font-family: var(--font-title); font-size: 12px; font-weight: 700;
+  color: var(--text); margin-bottom: 2px;
+  display: flex; align-items: center; gap: 6px;
+}
+.exclusive-tag {
+  font-size: 8px; background: rgba(212,167,64,0.2);
+  color: var(--gold); padding: 1px 5px; border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+.attack-desc { font-size: 12px; color: var(--text2); line-height: 1.4; }
+.attack-power { font-family: var(--font-title); font-size: 10px; color: var(--text2); margin-top: 2px; }
+
+.modal-footer { display: flex; gap: 8px; }
+.btn-collect {
+  flex: 1; font-family: var(--font-title); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.08em; padding: 10px 16px; border-radius: var(--radius-sm);
+  border: none; cursor: pointer; text-transform: uppercase;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-collect:hover { opacity: 0.85; }
+.btn-collect:active { transform: scale(0.97); }
+.btn-modal-close {
+  font-family: var(--font-title); font-size: 12px; font-weight: 600;
+  padding: 10px 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--text2);
+  cursor: pointer; letter-spacing: 0.05em;
+  transition: background 0.15s;
+}
+.btn-modal-close:hover { background: var(--surface2); }
+
+/* ══════════════ BATTLE SETUP ══════════════ */
+.battle-setup { max-width: 640px; margin: 0 auto; }
+.battle-selectors {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem; flex-wrap: wrap;
+}
+.selector-box {
+  flex: 1; min-width: 200px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem;
+}
+.selector-box h3 {
+  font-family: var(--font-title); font-size: 14px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+.selector-hint { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+.dragon-selector {
+  height: 80px; display: flex; align-items: center; justify-content: center;
+  background: var(--bg3); border-radius: var(--radius-sm);
+  margin-bottom: 12px; font-size: 36px;
+}
+.no-selection { font-size: 13px; color: var(--text3); font-style: italic; }
+.selector-box select {
+  width: 100%;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 8px 12px;
+  font-family: var(--font-title); font-size: 12px; color: var(--text);
+  outline: none; cursor: pointer;
+}
+
+.vs-badge {
+  font-family: var(--font-title); font-size: 24px; font-weight: 900;
+  color: var(--accent2); letter-spacing: 0.06em;
+}
+
+.btn-fight {
+  width: 100%;
+  background: var(--accent); border: none; border-radius: var(--radius-sm);
+  padding: 14px; font-family: var(--font-title); font-size: 16px;
+  font-weight: 700; letter-spacing: 0.1em; color: #fff;
+  cursor: pointer; transition: background 0.2s, transform 0.1s;
+}
+.btn-fight:hover:not(:disabled) { background: var(--accent2); transform: translateY(-1px); }
+.btn-fight:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ══════════════ BATTLE ARENA ══════════════ */
+#screen-battle { background: var(--bg); }
+
+.battle-arena {
+  max-width: 720px; margin: 0 auto;
+  padding: 1rem 1.5rem 1.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  min-height: 100vh;
+}
+
+.arena-header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.btn-flee {
+  font-family: var(--font-title); font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border2); background: transparent;
+  color: var(--text2); cursor: pointer; letter-spacing: 0.06em;
+  transition: all 0.15s;
+}
+.btn-flee:hover { background: var(--surface2); color: var(--text); }
+
+.turn-indicator {
+  font-family: var(--font-title); font-size: 13px; font-weight: 600;
+  color: var(--text2); letter-spacing: 0.06em;
+}
+
+.combatants {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.combatant {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem;
+}
+.player-side { border-color: rgba(55,138,221,0.3); }
+.enemy-side { border-color: rgba(216,90,48,0.3); }
+
+.combatant-info { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.combatant-name { font-family: var(--font-title); font-size: 14px; font-weight: 700; color: var(--text); }
+.combatant-level { font-family: var(--font-title); font-size: 11px; color: var(--text2); }
+
+.hp-bar-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.hp-bar { flex: 1; height: 8px; background: var(--bg3); border-radius: 4px; overflow: hidden; }
+.hp-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+.player-hp { background: var(--c-water); }
+.enemy-hp { background: var(--c-fire); }
+.hp-text { font-family: var(--font-title); font-size: 11px; color: var(--text2); min-width: 60px; text-align: right; }
+
+.status-icons { display: flex; gap: 4px; min-height: 20px; flex-wrap: wrap; }
+.status-badge {
+  font-size: 10px; padding: 2px 6px; border-radius: 10px;
+  font-family: var(--font-title); font-weight: 600; letter-spacing: 0.04em;
+}
+
+.dragon-sprite {
+  text-align: center; font-size: 56px; margin-top: 8px;
+  transition: transform 0.15s;
+}
+.dragon-sprite.shake { animation: shake 0.35s ease; }
+.dragon-sprite.attack-anim { animation: attackPop 0.3s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 80%{transform:translateX(-4px)} }
+@keyframes attackPop { 0%{transform:scale(1)} 40%{transform:scale(1.15)} 100%{transform:scale(1)} }
+
+.battle-log {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 0.75rem 1rem;
+  height: 130px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.log-entry {
+  font-family: var(--font-body); font-size: 14px; color: var(--text2);
+  line-height: 1.4; padding: 2px 0;
+  animation: logSlide 0.2s ease;
+}
+.log-entry.player-action { color: #88c0ff; }
+.log-entry.enemy-action { color: #ff9977; }
+.log-entry.effect-action { color: #c0a0ff; }
+.log-entry.system { color: var(--gold); font-style: italic; }
+@keyframes logSlide { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+.move-selector { }
+.moves-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.move-btn {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+  cursor: pointer; text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.move-btn:hover:not(:disabled) { background: var(--surface2); border-color: var(--border2); }
+.move-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.move-btn-name {
+  font-family: var(--font-title); font-size: 12px; font-weight: 700;
+  color: var(--text); margin-bottom: 3px;
+  display: flex; align-items: center; gap: 6px;
+}
+.move-btn-meta { font-size: 11px; color: var(--text2); }
+
+.waiting-indicator {
+  text-align: center; padding: 1rem;
+  font-family: var(--font-title); font-size: 13px;
+  color: var(--text2); letter-spacing: 0.06em;
+}
+.dots-anim::after {
+  content: '...';
+  animation: dots 1.2s steps(4, end) infinite;
+}
+@keyframes dots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+}
+
+/* ══════════════ RESULT MODAL ══════════════ */
+.result-overlay { display: none; }
+.result-overlay.open { display: flex; }
+
+.result-modal {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 16px; padding: 2.5rem 2rem;
+  text-align: center; max-width: 340px; width: 100%;
+  animation: pop 0.25s ease;
+}
+.result-icon { font-size: 64px; margin-bottom: 0.5rem; }
+.result-title {
+  font-family: var(--font-title); font-size: 28px; font-weight: 900;
+  letter-spacing: 0.05em; margin-bottom: 8px;
+}
+.result-sub { font-size: 14px; color: var(--text2); margin-bottom: 12px; font-style: italic; }
+.result-xp {
+  font-family: var(--font-title); font-size: 14px; color: var(--gold);
+  letter-spacing: 0.06em; margin-bottom: 1.5rem;
+}
+.btn-result {
+  font-family: var(--font-title); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.08em; padding: 11px 28px;
+  background: var(--accent); border: none; border-radius: var(--radius-sm);
+  color: #fff; cursor: pointer; transition: background 0.2s;
+}
+.btn-result:hover { background: var(--accent2); }
+
+/* ══════════════ HISTORY ══════════════ */
+.history-list { display: flex; flex-direction: column; gap: 8px; }
+.history-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.history-result {
+  font-family: var(--font-title); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; padding: 3px 10px; border-radius: 10px;
+  flex-shrink: 0;
+}
+.hist-win { background: rgba(99,153,34,0.2); color: #90c040; }
+.hist-lose { background: rgba(216,90,48,0.2); color: var(--c-fire); }
+.hist-draw { background: rgba(186,117,23,0.2); color: var(--gold); }
+.history-desc { flex: 1; font-size: 13px; color: var(--text2); }
+.history-xp { font-family: var(--font-title); font-size: 11px; color: var(--gold); }
+
+/* ══════════════ EMPTY STATE ══════════════ */
+.empty-state {
+  text-align: center; padding: 3rem 0;
+  color: var(--text2); font-style: italic; font-size: 15px;
+}
+
+/* ══════════════ SCROLLBAR ══════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media (max-width: 600px) {
+  .battle-selectors { flex-direction: column; }
+  .vs-badge { align-self: center; }
+  .combatants { grid-template-columns: 1fr; }
+  .moves-grid { grid-template-columns: 1fr 1fr; }
+  .top-bar { padding: 0 0.75rem; gap: 0.5rem; }
+  .top-nav .nav-btn { padding: 5px 10px; font-size: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ═══ INTRO ═══ -->
+  <div id="screen-intro" class="screen active">
+    <div class="intro-bg"><div class="intro-particles"></div></div>
+    <div class="intro-content">
+      <div class="intro-logo">
+        <span class="logo-dragon">🐉</span>
+        <h1>Dragonária</h1>
+        <p class="logo-sub">O Grimório dos Dragões Eternos</p>
+      </div>
+      <div class="intro-form">
+        <label class="form-label">Qual é o seu nome, Colecionador?</label>
+        <input type="text" id="player-name-input" placeholder="Digite seu nome..." maxlength="24" autocomplete="off"/>
+        <button id="btn-start" onclick="startGame()">Entrar no Mundo ➤</button>
+        <p id="intro-error" class="intro-error"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div id="screen-main" class="screen">
+    <header class="top-bar">
+      <div class="top-logo">🐉 <span>Dragonária</span></div>
+      <div class="top-player" id="top-player-name"></div>
+      <nav class="top-nav">
+        <button class="nav-btn active" data-tab="collection" onclick="switchTab('collection')">Coleção</button>
+        <button class="nav-btn" data-tab="battle" onclick="switchTab('battle')">Batalha</button>
+        <button class="nav-btn" data-tab="history" onclick="switchTab('history')">Histórico</button>
+      </nav>
+    </header>
+
+    <div id="tab-collection" class="tab-content active">
+      <div class="collection-hud">
+        <div class="hud-left">
+          <div class="hud-stat"><span class="hs-val" id="hud-collected">0</span><span class="hs-lbl">Coletados</span></div>
+          <div class="hud-stat"><span class="hs-val" id="hud-total">0</span><span class="hs-lbl">Total</span></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="common">Comum</button>
+        <button class="filter-btn" data-filter="uncommon">Incomum</button>
+        <button class="filter-btn" data-filter="rare">Raro</button>
+        <button class="filter-btn" data-filter="epic">Épico</button>
+        <button class="filter-btn" data-filter="legendary">Lendário</button>
+      </div>
+      <div class="dragon-grid" id="dragon-grid"></div>
+    </div>
+
+    <div id="tab-battle" class="tab-content">
+      <div class="battle-setup">
+        <h2 class="tab-title">⚔️ Escolha sua batalha</h2>
+        <div id="battle-no-collection" class="empty-state" style="display:none">
+          Você precisa coletar pelo menos 1 dragão antes de batalhar!
+        </div>
+        <div id="battle-selectors-wrap">
+          <div class="battle-selectors">
+            <div class="selector-box">
+              <h3>Seu Dragão</h3>
+              <p class="selector-hint">Escolha da sua coleção</p>
+              <div class="dragon-selector" id="my-dragon-selector"><div class="no-selection">Nenhum selecionado</div></div>
+              <select id="select-my-dragon" onchange="selectMyDragon(this.value)">
+                <option value="">— Selecione seu dragão —</option>
+              </select>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="selector-box">
+              <h3>Oponente</h3>
+              <p class="selector-hint">Qualquer dragão do grimório</p>
+              <div class="dragon-selector" id="enemy-dragon-selector"><div class="no-selection">Nenhum selecionado</div></div>
+              <select id="select-enemy-dragon" onchange="selectEnemyDragon(this.value)">
+                <option value="">— Selecione o oponente —</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-fight" id="btn-fight" onclick="startBattle()">⚔️ Batalhar!</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-history" class="tab-content">
+      <h2 class="tab-title">📜 Histórico de Batalhas</h2>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ═══ BATTLE ARENA ═══ -->
+  <div id="screen-battle" class="screen">
+    <div class="battle-arena">
+      <div class="arena-header">
+        <button class="btn-flee" onclick="fleeBattle()">↩ Fugir</button>
+        <div class="turn-indicator" id="turn-indicator">Turno 1</div>
+      </div>
+      <div class="combatants">
+        <div class="combatant player-side">
+          <div class="combatant-info">
+            <div class="combatant-name" id="p-name">—</div>
+            <div class="combatant-level" id="p-level">Nv. 1</div>
+          </div>
+          <div class="hp-bar-wrap">
+            <div class="hp-bar"><div class="hp-fill player-hp" id="p-hp-fill" style="width:100%"></div></div>
+            <span class="hp-text" id="p-hp-text">100/100</span>
+          </div>
+          <div class="status-icons" id="p-status"></div>
+          <div class="dragon-sprite" id="p-sprite"></div>
+        </div>
+        <div class="combatant enemy-side">
+          <div class="combatant-info">
+            <div class="combatant-name" id="e-name">—</div>
+            <div class="combatant-level" id="e-level">Nv. 1</div>
+          </div>
+          <div class="hp-bar-wrap">
+            <div class="hp-bar"><div class="hp-fill enemy-hp" id="e-hp-fill" style="width:100%"></div></div>
+            <span class="hp-text" id="e-hp-text">100/100</span>
+          </div>
+          <div class="status-icons" id="e-status"></div>
+          <div class="dragon-sprite" id="e-sprite"></div>
+        </div>
+      </div>
+      <div class="battle-log" id="battle-log"></div>
+      <div class="move-selector" id="move-selector">
+        <div class="moves-grid" id="moves-grid"></div>
+      </div>
+      <div class="waiting-indicator" id="waiting-indicator" style="display:none">
+        <span class="dots-anim">O oponente está pensando</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: Dragon ═══ -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-art" id="modal-art">
+        <span class="modal-emoji" id="modal-emoji"></span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <div>
+            <div class="modal-name" id="modal-name"></div>
+            <div class="modal-rarity" id="modal-rarity"></div>
+          </div>
+          <div class="modal-level-badge" id="modal-level-badge" style="display:none">
+            <span class="mlb-val" id="modal-level-val">1</span>
+            <span class="mlb-lbl">Nível</span>
+          </div>
+        </div>
+        <div class="modal-elements" id="modal-elements"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+        <div class="modal-xp-bar" id="modal-xp-bar" style="display:none">
+          <div class="xp-label-row"><span>XP</span><span id="modal-xp-text"></span></div>
+          <div class="xp-bar"><div class="xp-fill" id="modal-xp-fill"></div></div>
+        </div>
+        <div class="stats-grid" id="modal-stats"></div>
+        <div class="attacks-list" id="modal-attacks"></div>
+        <div class="modal-footer">
+          <button class="btn-collect" id="btn-collect" onclick="toggleCollect()"></button>
+          <button class="btn-modal-close" onclick="document.getElementById('modal-overlay').classList.remove('open')">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: Result ═══ -->
+  <div class="modal-overlay result-overlay" id="result-overlay">
+    <div class="result-modal">
+      <div class="result-icon" id="result-icon"></div>
+      <div class="result-title" id="result-title"></div>
+      <div class="result-sub" id="result-sub"></div>
+      <div class="result-xp" id="result-xp"></div>
+      <button class="btn-result" onclick="closeResult()">Continuar</button>
+    </div>
+  </div>
+
+<script>
+const RARITY_TOTAL = { common:200, uncommon:300, rare:400, epic:500, legendary:600 };
+const RARITY_LABEL = { common:"Comum", uncommon:"Incomum", rare:"Raro", epic:"Épico", legendary:"Lendário" };
+const RARITY_COLOR = { common:"#888780", uncommon:"#639922", rare:"#378ADD", epic:"#534AB7", legendary:"#D85A30" };
+
+const ELEMENT_CFG = {
+  fogo:     { color:"#D85A30", bg:"rgba(216,90,48,0.18)",   label:"🔥 Fogo" },
+  água:     { color:"#378ADD", bg:"rgba(55,138,221,0.18)",  label:"💧 Água" },
+  natureza: { color:"#639922", bg:"rgba(99,153,34,0.18)",   label:"🌿 Natureza" },
+  elétrico: { color:"#BA7517", bg:"rgba(186,117,23,0.18)",  label:"⚡ Elétrico" },
+  gelo:     { color:"#1D9E75", bg:"rgba(29,158,117,0.18)",  label:"❄️ Gelo" },
+  sombra:   { color:"#8878dd", bg:"rgba(83,74,183,0.18)",   label:"🌑 Sombra" },
+  terra:    { color:"#A09878", bg:"rgba(136,135,128,0.18)", label:"🪨 Terra" },
+  metal:    { color:"#B4B2A9", bg:"rgba(180,178,169,0.18)", label:"⚙️ Metal" },
+  luz:      { color:"#d4a740", bg:"rgba(186,117,23,0.14)",  label:"✨ Luz" },
+  veneno:   { color:"#7db040", bg:"rgba(99,153,34,0.18)",   label:"☠️ Veneno" },
+};
+
+const ALL_DRAGONS = [
+  { id:1, name:"Ignarus", emoji:"🐉", elements:["fogo"], rarity:"common",
+    base_stats:{atk:90,def:60,spd:50},
+    desc:"Um dragão jovem cujas chamas mal conseguem aquecer uma xícara de chá. Mas ele tenta, com todo o coração.",
+    attacks:[
+      {id:"brasa",name:"Brasa Fraca",type:"damage",element:"fogo",power:35,accuracy:95,desc:"Cospe uma labareda tímida."},
+      {id:"mordida_ardente",name:"Mordida Ardente",type:"damage",element:"fogo",power:50,accuracy:85,desc:"Morde com dentes em brasa."},
+      {id:"sonolencia",name:"Fumaça Sonolenta",type:"effect",element:"fogo",effect:"sleep",accuracy:60,desc:"Fumaça morna que adormece por 1-2 turnos."},
+      {id:"medo_chama",name:"Olhar de Brasa",type:"effect",element:"fogo",effect:"atk_down",accuracy:80,desc:"Reduz o ataque do oponente em 20%."}
+    ]},
+  { id:2, name:"Aquarix", emoji:"🐲", elements:["água"], rarity:"common",
+    base_stats:{atk:70,def:80,spd:50},
+    desc:"Habita rios tranquilos. Suas escamas refletem a lua como um espelho d'água.",
+    attacks:[
+      {id:"jato_agua",name:"Jato d'Água",type:"damage",element:"água",power:40,accuracy:95,desc:"Jato d'água em alta pressão."},
+      {id:"onda_choque",name:"Onda de Choque",type:"damage",element:"água",power:55,accuracy:80,desc:"Onda poderosa que derruba o oponente."},
+      {id:"escama_brilho",name:"Escamas Lustrosas",type:"effect",element:"água",effect:"def_up",accuracy:100,desc:"Aumenta a defesa em 25% por 2 turnos."},
+      {id:"correnteza",name:"Correnteza",type:"effect",element:"água",effect:"spd_down",accuracy:75,desc:"Reduz a velocidade do oponente em 30%."}
+    ]},
+  { id:3, name:"Viridom", emoji:"🦕", elements:["natureza"], rarity:"common",
+    base_stats:{atk:60,def:90,spd:50},
+    desc:"Cobre-se de folhas e musgo durante o sono, tornando-se indistinguível da floresta.",
+    attacks:[
+      {id:"espinho",name:"Espinho Selvagem",type:"damage",element:"natureza",power:38,accuracy:90,desc:"Dispara espinhos afiados da cauda."},
+      {id:"mordida_verde",name:"Mordida Venenosa",type:"damage",element:"natureza",power:45,accuracy:85,desc:"Morde com presas revestidas de seiva tóxica."},
+      {id:"regeneracao",name:"Regeneração",type:"effect",element:"natureza",effect:"heal",accuracy:100,desc:"Restaura 20 HP absorvendo energia da natureza."},
+      {id:"ilusao_floresta",name:"Ilusão da Floresta",type:"effect",element:"natureza",effect:"evasion_up",accuracy:100,desc:"Aumenta a esquiva em 30% por 2 turnos."}
+    ]},
+  { id:4, name:"Voltix", emoji:"🦎", elements:["elétrico"], rarity:"uncommon",
+    base_stats:{atk:130,def:50,spd:120},
+    desc:"Tão veloz que deixa rastros de estática no ar. Dorme enrolado em cabos elétricos.",
+    attacks:[
+      {id:"raio_rapido",name:"Raio Rápido",type:"damage",element:"elétrico",power:55,accuracy:90,desc:"Um raio veloz que quase sempre sai primeiro."},
+      {id:"descarga",name:"Descarga Elétrica",type:"damage",element:"elétrico",power:75,accuracy:80,desc:"Descarga massiva de eletricidade estática."},
+      {id:"paralisia",name:"Paralisia Elétrica",type:"effect",element:"elétrico",effect:"paralyze",accuracy:70,desc:"Paralisa o oponente com corrente elétrica."},
+      {id:"supercarga",name:"Supercarga",type:"effect",element:"elétrico",effect:"atk_up",accuracy:100,desc:"Aumenta o ataque em 30% por 2 turnos."}
+    ]},
+  { id:5, name:"Glaciron", emoji:"🐊", elements:["gelo","água"], rarity:"uncommon",
+    base_stats:{atk:100,def:120,spd:80},
+    desc:"Suas lágrimas congelam antes de cair. Cria esculturas de gelo ao espirrar.",
+    attacks:[
+      {id:"rajada_gelo",name:"Rajada de Gelo",type:"damage",element:"gelo",power:60,accuracy:85,desc:"Rajada de ar gelado."},
+      {id:"lanca_gelo",name:"Lança de Gelo",type:"damage",element:"gelo",power:80,accuracy:75,desc:"Lança de gelo perfurante."},
+      {id:"congelar",name:"Congelamento",type:"effect",element:"gelo",effect:"freeze",accuracy:55,desc:"Congela o oponente por 1 turno."},
+      {id:"armadura_gelo",name:"Armadura de Gelo",type:"effect",element:"gelo",effect:"def_up",accuracy:100,desc:"Aumenta a defesa em 35% por 2 turnos."}
+    ]},
+  { id:6, name:"Terravus", emoji:"🦏", elements:["terra"], rarity:"uncommon",
+    base_stats:{atk:110,def:150,spd:40},
+    desc:"Tão pesado que cada passo cria crateras. Confundido com terremotos pelos aldeões.",
+    attacks:[
+      {id:"terremoto",name:"Tremor",type:"damage",element:"terra",power:65,accuracy:90,desc:"Bate as patas causando tremor localizado."},
+      {id:"pedrada",name:"Pedrada Colossal",type:"damage",element:"terra",power:85,accuracy:75,desc:"Arremessa uma rocha gigantesca."},
+      {id:"soterrar",name:"Soterrar",type:"effect",element:"terra",effect:"spd_down",accuracy:80,desc:"Reduz a velocidade do oponente em 40%."},
+      {id:"muralha_terra",name:"Muralha de Terra",type:"effect",element:"terra",effect:"def_up",accuracy:100,desc:"Aumenta a defesa em 40% por 3 turnos."}
+    ]},
+  { id:7, name:"Pyranthus", emoji:"🔥", elements:["fogo","terra"], rarity:"rare",
+    base_stats:{atk:170,def:120,spd:110},
+    desc:"Emergiu de um vulcão após mil anos de sono. Seus rugidos fazem a lava jorrar das montanhas.",
+    attacks:[
+      {id:"ejecao_lava",name:"Ejeção de Lava",type:"damage",element:"fogo",power:80,accuracy:85,desc:"Cospe lava incandescente."},
+      {id:"explosion_vulcanica",name:"Explosão Vulcânica",type:"damage",element:"fogo",power:110,accuracy:70,desc:"Explosão de magma devastadora com alto crítico."},
+      {id:"queimadura",name:"Queimadura Profunda",type:"effect",element:"fogo",effect:"burn",accuracy:75,desc:"Causa queimadura de 10 HP por turno por 3 turnos."},
+      {id:"fissura",name:"Fissura Vulcânica",type:"effect",element:"terra",effect:"atk_down",accuracy:70,desc:"Reduz o ataque do oponente em 25%."}
+    ]},
+  { id:8, name:"Steelvorn", emoji:"⚙️", elements:["metal"], rarity:"rare",
+    base_stats:{atk:140,def:190,spd:70},
+    desc:"Forjado nas profundezas de uma forja celestial. Cada escama mais resistente que diamante.",
+    attacks:[
+      {id:"lamina_afiada",name:"Lâmina Afiada",type:"damage",element:"metal",power:75,accuracy:90,desc:"Corta com asa-lâmina afiada."},
+      {id:"impacto_metal",name:"Impacto Metálico",type:"damage",element:"metal",power:100,accuracy:78,desc:"Golpe com força bruta do corpo de aço."},
+      {id:"armadura_ferro",name:"Armadura de Ferro",type:"effect",element:"metal",effect:"def_up",accuracy:100,desc:"Aumenta a defesa em 50% por 2 turnos."},
+      {id:"ferrugem",name:"Corrosão",type:"effect",element:"metal",effect:"def_down",accuracy:75,desc:"Reduz a defesa do oponente em 30%."}
+    ]},
+  { id:9, name:"Toxivyx", emoji:"🐍", elements:["veneno","natureza"], rarity:"rare",
+    base_stats:{atk:180,def:80,spd:140},
+    desc:"Seu veneno é tão raro que alquimistas pagam fortunas por uma gota. Ele sabe disso.",
+    attacks:[
+      {id:"picada_mortal",name:"Picada Mortal",type:"damage",element:"veneno",power:70,accuracy:90,desc:"Picada precisa com veneno concentrado."},
+      {id:"nuvem_toxica",name:"Nuvem Tóxica",type:"damage",element:"veneno",power:95,accuracy:80,desc:"Nuvem de veneno corrosivo."},
+      {id:"envenenamento",name:"Veneno Profundo",type:"effect",element:"veneno",effect:"poison",accuracy:85,desc:"Drena 15 HP por turno por 3 turnos."},
+      {id:"ilusao_venenosa",name:"Ilusão Venenosa",type:"effect",element:"veneno",effect:"evasion_up",accuracy:100,desc:"Aumenta a esquiva em 40% por 2 turnos."}
+    ]},
+  { id:10, name:"Lumivex", emoji:"✨", elements:["luz"], rarity:"rare",
+    base_stats:{atk:155,def:110,spd:135},
+    desc:"Habita entre nuvens e se alimenta de raios de sol. Diz-se que cura qualquer doença.",
+    attacks:[
+      {id:"raio_solar",name:"Raio Solar",type:"damage",element:"luz",power:80,accuracy:88,desc:"Feixe de luz solar concentrado."},
+      {id:"explosao_luz",name:"Explosão de Luz",type:"damage",element:"luz",power:105,accuracy:72,desc:"Explosão de luz pura."},
+      {id:"cura_solar",name:"Cura Solar",type:"effect",element:"luz",effect:"heal",accuracy:100,desc:"Restaura 25 HP absorvendo luz solar."},
+      {id:"ofuscamento",name:"Ofuscamento",type:"effect",element:"luz",effect:"accuracy_down",accuracy:80,desc:"Reduz a precisão do oponente em 35%."}
+    ]},
+  { id:11, name:"Umbrakai", emoji:"🌑", elements:["sombra","gelo"], rarity:"epic",
+    base_stats:{atk:220,def:150,spd:130},
+    desc:"Nasceu durante um eclipse total. Sua sombra existe até sem luz. Nenhum mortal o viu por inteiro.",
+    attacks:[
+      {id:"garra_sombra",name:"Garra das Sombras",type:"damage",element:"sombra",power:95,accuracy:88,desc:"Garras da escuridão que ignoram parte da defesa."},
+      {id:"eclipse_negro",name:"Eclipse Negro",type:"damage",element:"sombra",power:130,accuracy:75,desc:"Envolve o oponente em escuridão absoluta."},
+      {id:"pesadelo",name:"Pesadelo",type:"effect",element:"sombra",effect:"sleep",accuracy:70,desc:"Adormece o oponente por 2 turnos drenando 10 HP/turno."},
+      {id:"aura_sombria",name:"Aura Sombria",type:"effect",element:"sombra",effect:"atk_up",accuracy:100,desc:"Aumenta o ataque em 40% por 2 turnos."}
+    ]},
+  { id:12, name:"Stormvrath", emoji:"⚡", elements:["elétrico","gelo"], rarity:"epic",
+    base_stats:{atk:240,def:110,spd:150},
+    desc:"Catalisa tempestades com um bater de asas. Os trovões são seu idioma natal.",
+    attacks:[
+      {id:"tempestade_eletrica",name:"Tempestade Elétrica",type:"damage",element:"elétrico",power:110,accuracy:82,desc:"Tempestade concentrada de raios e granizo."},
+      {id:"trovao_glacial",name:"Trovão Glacial",type:"damage",element:"elétrico",power:140,accuracy:70,desc:"Raio que congela ao impacto."},
+      {id:"campo_eletrico",name:"Campo Elétrico",type:"effect",element:"elétrico",effect:"paralyze",accuracy:65,desc:"Paralisa o oponente por 2 turnos."},
+      {id:"olho_tempestade",name:"Olho da Tempestade",type:"effect",element:"gelo",effect:"spd_up",accuracy:100,desc:"Dobra a velocidade por 2 turnos."}
+    ]},
+  { id:13, name:"Gaiavorus", emoji:"🌍", elements:["terra","natureza","água"], rarity:"epic",
+    base_stats:{atk:190,def:200,spd:110},
+    desc:"O próprio planeta terra é seu ovo não eclodido. Florestas brotam onde ele pisa.",
+    attacks:[
+      {id:"abraco_terra",name:"Abraço da Terra",type:"damage",element:"terra",power:100,accuracy:85,desc:"Raízes gigantes emergem e esmagam."},
+      {id:"cataclisma",name:"Cataclisma",type:"damage",element:"terra",power:135,accuracy:72,desc:"Um evento geológico em miniatura."},
+      {id:"cura_natureza",name:"Cura da Natureza",type:"effect",element:"natureza",effect:"heal",accuracy:100,desc:"Restaura 35 HP."},
+      {id:"raizes_presas",name:"Raízes Presas",type:"effect",element:"natureza",effect:"spd_down",accuracy:85,desc:"Prende o oponente, zerando a velocidade por 1 turno."}
+    ]},
+  { id:14, name:"Infernus Rex", emoji:"👑", elements:["fogo","sombra"], rarity:"legendary",
+    base_stats:{atk:280,def:180,spd:140},
+    desc:"O primeiro dragão a existir. Seu nome não pode ser pronunciado duas vezes no mesmo dia.",
+    attacks:[
+      {id:"chama_primordial",name:"Chama Primordial",type:"damage",element:"fogo",power:130,accuracy:88,desc:"O fogo original do mundo que queima até a alma."},
+      {id:"ira_infernal",name:"Ira Infernal",type:"damage",element:"fogo",power:170,accuracy:72,desc:"Explosão de fogo negro que ignora metade da defesa."},
+      {id:"maldicao_rex",name:"Maldição do Rei",type:"effect",element:"sombra",effect:"curse",accuracy:80,desc:"Cada ataque do oponente causa 15 de dano a si mesmo por 3 turnos."},
+      {id:"soberania_chamas",name:"Soberania das Chamas",type:"effect",element:"fogo",effect:"all_up",accuracy:100,desc:"EXCLUSIVO — Eleva todos os atributos em 20% por 3 turnos.",exclusive:true}
+    ]},
+  { id:15, name:"Aetherveil", emoji:"🌌", elements:["luz","sombra","elétrico"], rarity:"legendary",
+    base_stats:{atk:260,def:200,spd:140},
+    desc:"Existe em múltiplas dimensões ao mesmo tempo. Vê-lo é uma bênção ou uma maldição.",
+    attacks:[
+      {id:"rasgo_dimensional",name:"Rasgo Dimensional",type:"damage",element:"sombra",power:140,accuracy:82,desc:"Fissura dimensional de natureza indefinível."},
+      {id:"convergencia",name:"Convergência",type:"damage",element:"luz",power:175,accuracy:68,desc:"Colapsa múltiplas versões do oponente."},
+      {id:"paradoxo",name:"Paradoxo",type:"effect",element:"elétrico",effect:"confuse",accuracy:75,desc:"50% de chance do oponente atacar a si mesmo."},
+      {id:"forma_eterea",name:"Forma Etérea",type:"effect",element:"luz",effect:"invincible",accuracy:100,desc:"EXCLUSIVO — Esquiva todos os ataques por 1 turno e recupera 20 HP.",exclusive:true}
+    ]},
+  { id:16, name:"Frostborne", emoji:"❄️", elements:["gelo","metal"], rarity:"rare",
+    base_stats:{atk:145,def:175,spd:80},
+    desc:"Guardião de um castelo de cristal no pico mais alto do mundo.",
+    attacks:[
+      {id:"cristal_gelo",name:"Cristal de Gelo",type:"damage",element:"gelo",power:85,accuracy:85,desc:"Cristais de gelo afiados como navalhas."},
+      {id:"nevasca",name:"Nevasca",type:"damage",element:"gelo",power:110,accuracy:75,desc:"Nevasca concentrada."},
+      {id:"prisao_gelo",name:"Prisão de Gelo",type:"effect",element:"gelo",effect:"freeze",accuracy:60,desc:"Encarcera em bloco de gelo por 1 turno."},
+      {id:"fortaleza_gelo",name:"Fortaleza de Gelo",type:"effect",element:"metal",effect:"def_up",accuracy:100,desc:"Aumenta a defesa em 45% por 2 turnos."}
+    ]},
+  { id:17, name:"Cindrix", emoji:"🌋", elements:["fogo"], rarity:"uncommon",
+    base_stats:{atk:120,def:80,spd:100},
+    desc:"Pequeno, mas rápido. Suas chamas têm a cor do pôr do sol e cheiram a canela queimada.",
+    attacks:[
+      {id:"chama_rapida",name:"Chama Rápida",type:"damage",element:"fogo",power:50,accuracy:95,desc:"Jato de chama veloz que sai primeiro."},
+      {id:"explosao_cinzas",name:"Explosão de Cinzas",type:"damage",element:"fogo",power:75,accuracy:80,desc:"Nuvem de cinzas incandescentes."},
+      {id:"carvao_ardente",name:"Carvão Ardente",type:"effect",element:"fogo",effect:"burn",accuracy:80,desc:"Drena 8 HP por turno por 3 turnos."},
+      {id:"velocidade_chama",name:"Velocidade da Chama",type:"effect",element:"fogo",effect:"spd_up",accuracy:100,desc:"Aumenta a velocidade em 35% por 2 turnos."}
+    ]},
+  { id:18, name:"Mirathis", emoji:"💎", elements:["luz","metal"], rarity:"epic",
+    base_stats:{atk:200,def:185,spd:115},
+    desc:"Cada escama é um espelho perfeito. Os inimigos combatem seus próprios reflexos.",
+    attacks:[
+      {id:"reflexo_letal",name:"Reflexo Letal",type:"damage",element:"luz",power:105,accuracy:85,desc:"Feixe de luz solar concentrado e letal."},
+      {id:"espelho_quebrado",name:"Espelho Quebrado",type:"damage",element:"metal",power:130,accuracy:78,desc:"Fragmentos de espelho em alta velocidade."},
+      {id:"ilusao_espelho",name:"Ilusão do Espelho",type:"effect",element:"luz",effect:"evasion_up",accuracy:100,desc:"Aumenta a esquiva em 45% por 2 turnos."},
+      {id:"reflexo_dano",name:"Escudo Espelhado",type:"effect",element:"metal",effect:"reflect",accuracy:100,desc:"Reflete 30% do dano recebido por 2 turnos."}
+    ]},
+];
+
+</script>
+<script>
+// ── Save / Load (localStorage) ────────────────────────────────
+const SAVE_KEY = "dragonaria_save";
+
+function saveLoad() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || null; } catch { return null; }
+}
+
+function saveWrite(data) {
+  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+}
+
+function newSave(playerName) {
+  return { playerName, collectedIds: [], dragonLevels: {}, dragonXp: {}, battleHistory: [] };
+}
+
+function saveGetOrCreate(name) {
+  let s = saveLoad();
+  if (!s || s.playerName !== name) {
+    s = newSave(name);
+    saveWrite(s);
+  }
+  return s;
+}
+
+function saveCollect(id) {
+  const s = saveLoad();
+  if (!s.collectedIds.includes(id)) s.collectedIds.push(id);
+  if (!s.dragonLevels[id]) { s.dragonLevels[id] = 1; s.dragonXp[id] = 0; }
+  saveWrite(s);
+}
+
+function saveUncollect(id) {
+  const s = saveLoad();
+  s.collectedIds = s.collectedIds.filter(x => x !== id);
+  saveWrite(s);
+}
+
+function saveAddXp(dragonId, amount) {
+  const s = saveLoad();
+  if (!s.dragonLevels[dragonId]) return null;
+  let level = s.dragonLevels[dragonId];
+  let xp = (s.dragonXp[dragonId] || 0) + amount;
+  let leveledUp = false;
+  while (level < 100) {
+    const need = xpToNext(level);
+    if (xp >= need) { xp -= need; level++; leveledUp = true; }
+    else break;
+  }
+  s.dragonLevels[dragonId] = level;
+  s.dragonXp[dragonId] = xp;
+  saveWrite(s);
+  return { level, xp, leveledUp };
+}
+
+function saveBattle(playerDragonId, enemyDragonId, result, xpGained) {
+  const s = saveLoad();
+  const pd = ALL_DRAGONS.find(d => d.id === playerDragonId);
+  const ed = ALL_DRAGONS.find(d => d.id === enemyDragonId);
+  s.battleHistory.unshift({
+    result, xpGained,
+    playerDragonId, enemyDragonId,
+    playerName: pd ? pd.name : "?", playerEmoji: pd ? pd.emoji : "?",
+    enemyName: ed ? ed.name : "?", enemyEmoji: ed ? ed.emoji : "?",
+    date: new Date().toLocaleDateString("pt-BR")
+  });
+  if (s.battleHistory.length > 30) s.battleHistory = s.battleHistory.slice(0, 30);
+  saveWrite(s);
+}
+
+function xpToNext(level) {
+  return Math.round(50 + Math.pow(level, 1.5) * 10);
+}
+
+function scaleStats(dragon, level) {
+  const total = RARITY_TOTAL[dragon.rarity];
+  const bs = dragon.base_stats;
+  const rawTotal = bs.atk + bs.def + bs.spd;
+  const scale = level / 100;
+  return {
+    atk: Math.max(1, Math.round((bs.atk / rawTotal) * total * scale)),
+    def: Math.max(1, Math.round((bs.def / rawTotal) * total * scale)),
+    spd: Math.max(1, Math.round((bs.spd / rawTotal) * total * scale)),
+  };
+}
+
+</script>
+<script>
+// ── Game State ─────────────────────────────────────────────────
+const G = {
+  playerName: "",
+  save: null,
+  currentFilter: "all",
+  selectedDragonId: null,
+};
+
+// ── Boot ───────────────────────────────────────────────────────
+function startGame() {
+  const name = document.getElementById("player-name-input").value.trim();
+  const err  = document.getElementById("intro-error");
+  if (!name) { err.textContent = "Por favor, insira seu nome."; return; }
+
+  G.playerName = name;
+  G.save = saveGetOrCreate(name);
+
+  document.getElementById("top-player-name").textContent = `⚔ ${name}`;
+  showScreen("screen-main");
+  renderCollection();
+  populateBattleSelects();
+}
+
+document.getElementById("player-name-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") startGame();
+});
+
+// ── Screens ────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
+  if (tab === "history") renderHistory();
+}
+
+// ── Collection ─────────────────────────────────────────────────
+function renderCollection() {
+  const s = G.save;
+  const grid = document.getElementById("dragon-grid");
+  const f = G.currentFilter;
+  const dragons = ALL_DRAGONS.filter(d => f === "all" || d.rarity === f);
+
+  // HUD
+  document.getElementById("hud-collected").textContent = s.collectedIds.length;
+  document.getElementById("hud-total").textContent = ALL_DRAGONS.length;
+  const pct = Math.round(s.collectedIds.length / ALL_DRAGONS.length * 100);
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("progress-pct").textContent = pct + "%";
+
+  if (!dragons.length) {
+    grid.innerHTML = '<div class="empty-state">Nenhum dragão nesta categoria.</div>';
+    return;
+  }
+
+  grid.innerHTML = dragons.map(d => {
+    const isCol = s.collectedIds.includes(d.id);
+    const el = ELEMENT_CFG[d.elements[0]] || ELEMENT_CFG["fogo"];
+    const rc = RARITY_COLOR[d.rarity];
+    const lvl = s.dragonLevels[d.id] || 1;
+    const elBadges = d.elements.map(e => {
+      const c = ELEMENT_CFG[e];
+      return c ? `<span class="elem-badge" style="background:${c.bg};color:${c.color}">${c.label}</span>` : "";
+    }).join("");
+
+    return `<div class="dragon-card${isCol ? "" : " locked"}" onclick="openModal(${d.id})">
+      ${isCol ? `<div class="card-level">Nv.${lvl}</div>` : ""}
+      ${!isCol ? `<div class="lock-icon">🔒</div>` : ""}
+      <div class="card-art" style="background:${el.bg}">
+        <span style="position:relative;z-index:1;font-size:50px">${isCol ? d.emoji : "❓"}</span>
+      </div>
+      <div class="card-rarity-stripe" style="background:${rc}"></div>
+      <div class="card-body">
+        <div class="card-name">${isCol ? d.name : "???"}</div>
+        <div class="card-elements">${isCol ? elBadges : `<span class="elem-badge" style="background:rgba(255,255,255,0.06);color:#5c5a88">???</span>`}</div>
+        <div class="card-rarity"><span class="rarity-dot" style="background:${rc}"></span>${RARITY_LABEL[d.rarity]}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// Filters
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  G.currentFilter = btn.dataset.filter;
+  renderCollection();
+});
+
+// ── Modal ──────────────────────────────────────────────────────
+function openModal(id) {
+  const d = ALL_DRAGONS.find(x => x.id === id);
+  if (!d) return;
+  G.selectedDragonId = id;
+  const s = G.save;
+  const isCol = s.collectedIds.includes(id);
+  const el = ELEMENT_CFG[d.elements[0]] || ELEMENT_CFG["fogo"];
+  const rc = RARITY_COLOR[d.rarity];
+  const lvl = s.dragonLevels[id] || 1;
+  const xp  = s.dragonXp[id] || 0;
+  const xpNext = xpToNext(lvl);
+
+  document.getElementById("modal-art").style.background = el.bg;
+  document.getElementById("modal-emoji").textContent = isCol ? d.emoji : "❓";
+  document.getElementById("modal-name").textContent = isCol ? d.name : "???";
+  document.getElementById("modal-rarity").innerHTML =
+    `<span class="rarity-dot" style="background:${rc}"></span><span style="color:${rc}">${RARITY_LABEL[d.rarity]}</span>`;
+
+  const lvlBadge = document.getElementById("modal-level-badge");
+  if (isCol) {
+    lvlBadge.style.display = "flex";
+    document.getElementById("modal-level-val").textContent = lvl;
+  } else lvlBadge.style.display = "none";
+
+  document.getElementById("modal-elements").innerHTML = isCol
+    ? d.elements.map(e => { const c = ELEMENT_CFG[e]; return c ? `<span class="elem-badge" style="background:${c.bg};color:${c.color};font-size:12px;padding:3px 10px">${c.label}</span>` : ""; }).join("")
+    : `<span class="elem-badge" style="background:rgba(255,255,255,0.06);color:#5c5a88">???</span>`;
+
+  document.getElementById("modal-desc").textContent = isCol
+    ? d.desc : "Colete este dragão para revelar seus segredos.";
+
+  const xpBar = document.getElementById("modal-xp-bar");
+  if (isCol) {
+    xpBar.style.display = "block";
+    document.getElementById("modal-xp-text").textContent = `${xp} / ${xpNext}`;
+    document.getElementById("modal-xp-fill").style.width = Math.min(100, xp / xpNext * 100) + "%";
+  } else xpBar.style.display = "none";
+
+  const stats = scaleStats(d, lvl);
+  document.getElementById("modal-stats").innerHTML = [
+    ["⚔ ATK", stats.atk], ["🛡 DEF", stats.def], ["💨 VEL", stats.spd]
+  ].map(([label, val]) =>
+    `<div class="stat-card"><div class="stat-card-label">${label}</div><div class="stat-card-value">${isCol ? val : "?"}</div></div>`
+  ).join("");
+
+  document.getElementById("modal-attacks").innerHTML = isCol
+    ? d.attacks.map(a =>
+        `<div class="attack-item">
+          <span class="attack-type-badge ${a.type === "damage" ? "atk-damage" : "atk-effect"}">${a.type === "damage" ? "DANO" : "EFEITO"}</span>
+          <div class="attack-info">
+            <div class="attack-name">${a.name}${a.exclusive ? `<span class="exclusive-tag">EXCLUSIVO</span>` : ""}</div>
+            <div class="attack-desc">${a.desc}</div>
+            <div class="attack-power">${a.power ? `Poder: ${a.power} · ` : ""}Precisão: ${a.accuracy}%</div>
+          </div>
+        </div>`).join("")
+    : `<div class="empty-state" style="padding:1rem 0;font-size:13px">Colete este dragão para ver seus ataques.</div>`;
+
+  const btn = document.getElementById("btn-collect");
+  if (isCol) { btn.textContent = "✓ Coletado"; btn.style.background = "#3b6d11"; btn.style.color = "#c0dd97"; }
+  else { btn.textContent = "+ Coletar"; btn.style.background = rc; btn.style.color = "#fff"; }
+
+  document.getElementById("modal-overlay").classList.add("open");
+}
+
+function toggleCollect() {
+  const id = G.selectedDragonId;
+  if (!id) return;
+  const s = G.save;
+  if (s.collectedIds.includes(id)) saveUncollect(id);
+  else saveCollect(id);
+  G.save = saveLoad();
+  openModal(id);
+  renderCollection();
+  populateBattleSelects();
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById("modal-overlay"))
+    document.getElementById("modal-overlay").classList.remove("open");
+}
+
+// ── History ────────────────────────────────────────────────────
+function renderHistory() {
+  const list = document.getElementById("history-list");
+  const s = G.save;
+  if (!s.battleHistory.length) {
+    list.innerHTML = '<div class="empty-state">Nenhuma batalha registrada ainda.</div>';
+    return;
+  }
+  list.innerHTML = s.battleHistory.map(h => {
+    const cls  = h.result === "win" ? "hist-win" : h.result === "lose" ? "hist-lose" : "hist-draw";
+    const lbl  = h.result === "win" ? "VITÓRIA" : h.result === "lose" ? "DERROTA" : "EMPATE";
+    return `<div class="history-item">
+      <span class="history-result ${cls}">${lbl}</span>
+      <span class="history-desc">${h.playerEmoji} ${h.playerName} vs ${h.enemyEmoji} ${h.enemyName}</span>
+      <span class="history-xp">+${h.xpGained} XP · ${h.date}</span>
+    </div>`;
+  }).join("");
+}
+
+// ── ESC closes modals ──────────────────────────────────────────
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.getElementById("modal-overlay").classList.remove("open");
+    document.getElementById("result-overlay").classList.remove("open");
+  }
+});
+
+</script>
+<script>
+// ── Battle Setup ──────────────────────────────────────────────
+let _myDragonId   = null;
+let _enemyDragonId = null;
+
+function populateBattleSelects() {
+  const s = G.save;
+  const mySel  = document.getElementById("select-my-dragon");
+  const enSel  = document.getElementById("select-enemy-dragon");
+
+  mySel.innerHTML = '<option value="">— Selecione seu dragão —</option>' +
+    s.collectedIds.map(id => {
+      const d = ALL_DRAGONS.find(x => x.id === id);
+      if (!d) return "";
+      const lvl = s.dragonLevels[id] || 1;
+      return `<option value="${id}">${d.emoji} ${d.name} (Nv.${lvl})</option>`;
+    }).join("");
+
+  enSel.innerHTML = '<option value="">— Selecione o oponente —</option>' +
+    ALL_DRAGONS.map(d =>
+      `<option value="${d.id}">${d.emoji} ${d.name} [${RARITY_LABEL[d.rarity]}]</option>`
+    ).join("");
+
+  _myDragonId = null;
+  _enemyDragonId = null;
+  updateFightBtn();
+}
+
+function selectMyDragon(val) {
+  _myDragonId = val ? parseInt(val) : null;
+  const box = document.getElementById("my-dragon-selector");
+  if (val) {
+    const d = ALL_DRAGONS.find(x => x.id === _myDragonId);
+    box.innerHTML = `<span style="font-size:40px">${d.emoji}</span>`;
+  } else box.innerHTML = `<div class="no-selection">Nenhum selecionado</div>`;
+  updateFightBtn();
+}
+
+function selectEnemyDragon(val) {
+  _enemyDragonId = val ? parseInt(val) : null;
+  const box = document.getElementById("enemy-dragon-selector");
+  if (val) {
+    const d = ALL_DRAGONS.find(x => x.id === _enemyDragonId);
+    box.innerHTML = `<span style="font-size:40px">${d.emoji}</span>`;
+  } else box.innerHTML = `<div class="no-selection">Nenhum selecionado</div>`;
+  updateFightBtn();
+}
+
+function updateFightBtn() {
+  document.getElementById("btn-fight").disabled = !(_myDragonId && _enemyDragonId);
+}
+
+// ── Battle State ──────────────────────────────────────────────
+const B = {
+  pd: null, ed: null,          // dragon data
+  pStats: null, eStats: null,  // scaled battle stats + current_hp
+  pStatus: {}, eStatus: {},    // active effects
+  turn: 1,
+  busy: false,
+  myId: null, enemyId: null,
+  pLevel: 1, eLevel: 1,
+};
+
+function startBattle() {
+  if (!_myDragonId || !_enemyDragonId) return;
+  const s = G.save;
+  const pd = ALL_DRAGONS.find(d => d.id === _myDragonId);
+  const ed = ALL_DRAGONS.find(d => d.id === _enemyDragonId);
+  const pLvl = s.dragonLevels[_myDragonId] || 1;
+  const eLvl = Math.min(100, Math.max(1, pLvl + Math.floor(Math.random() * 21) - 10));
+
+  B.pd = pd; B.ed = ed;
+  B.myId = _myDragonId; B.enemyId = _enemyDragonId;
+  B.pLevel = pLvl; B.eLevel = eLvl;
+  B.pStatus = {}; B.eStatus = {};
+  B.turn = 1; B.busy = false;
+
+  const ps = scaleStats(pd, pLvl);
+  const es = scaleStats(ed, eLvl);
+  B.pStats = { ...ps, current_hp: 100 };
+  B.eStats = { ...es, current_hp: 100 };
+
+  initArena();
+  showScreen("screen-battle");
+}
+
+// ── Arena UI ──────────────────────────────────────────────────
+function initArena() {
+  document.getElementById("p-name").textContent = B.pd.name;
+  document.getElementById("p-level").textContent = `Nv. ${B.pLevel}`;
+  document.getElementById("p-sprite").textContent = B.pd.emoji;
+  document.getElementById("e-name").textContent = B.ed.name;
+  document.getElementById("e-level").textContent = `Nv. ${B.eLevel}`;
+  document.getElementById("e-sprite").textContent = B.ed.emoji;
+  document.getElementById("p-status").innerHTML = "";
+  document.getElementById("e-status").innerHTML = "";
+  document.getElementById("turn-indicator").textContent = "Turno 1";
+  clearLog();
+  updateHPBars();
+  renderMoves();
+  setMovesEnabled(true);
+  logMsg(`⚔️ ${B.pd.name} vs ${B.ed.name} — que a batalha comece!`, "system");
+}
+
+function renderMoves() {
+  document.getElementById("moves-grid").innerHTML = B.pd.attacks.map((a, i) => {
+    const el = ELEMENT_CFG[a.element] || ELEMENT_CFG["fogo"];
+    const meta = a.type === "damage" ? `⚔ ${a.power} · ${a.accuracy}%` : `✨ Efeito · ${a.accuracy}%`;
+    return `<button class="move-btn" id="move-btn-${i}" onclick="playerMove(${i})">
+      <div class="move-btn-name">${a.name}${a.exclusive ? ' <span class="exclusive-tag">✦</span>' : ""}</div>
+      <div class="move-btn-meta" style="color:${el.color}">${el.label} · ${meta}</div>
+    </button>`;
+  }).join("");
+}
+
+function setMovesEnabled(on) {
+  document.querySelectorAll(".move-btn").forEach(b => b.disabled = !on);
+  document.getElementById("move-selector").style.display = on ? "block" : "none";
+  document.getElementById("waiting-indicator").style.display = on ? "none" : "block";
+}
+
+// ── Player turn ───────────────────────────────────────────────
+async function playerMove(idx) {
+  if (B.busy) return;
+  B.busy = true;
+  setMovesEnabled(false);
+
+  await executeMove(B.pd.attacks[idx], "player");
+  if (checkEnd()) return;
+
+  document.getElementById("waiting-indicator").style.display = "block";
+  await sleep(900);
+  document.getElementById("waiting-indicator").style.display = "none";
+
+  await enemyTurn();
+  if (checkEnd()) return;
+
+  await tickDots();
+  if (checkEnd()) return;
+
+  B.turn++;
+  document.getElementById("turn-indicator").textContent = `Turno ${B.turn}`;
+  B.busy = false;
+  setMovesEnabled(true);
+}
+
+// ── Enemy AI ──────────────────────────────────────────────────
+async function enemyTurn() {
+  const es = B.eStatus;
+  if (es.paralyze && Math.random() < 0.45) {
+    logMsg(`${B.ed.name} está paralisado e não consegue agir!`, "effect-action"); return;
+  }
+  if (es.sleep > 0) {
+    logMsg(`${B.ed.name} está dormindo...`, "effect-action"); return;
+  }
+  if (es.freeze) {
+    logMsg(`${B.ed.name} está congelado e não pode agir!`, "effect-action");
+    es.freeze = false; return;
+  }
+  if (es.confuse && Math.random() < 0.5) {
+    const dmg = 5 + Math.floor(Math.random() * 15);
+    B.eStats.current_hp = Math.max(0, B.eStats.current_hp - dmg);
+    logMsg(`${B.ed.name} está confuso e se atacou por ${dmg}!`, "effect-action");
+    animSprite("e-sprite", "shake"); updateHPBars(); return;
+  }
+
+  // AI: heal if low, else weighted random (damage favored)
+  const atks = B.ed.attacks;
+  let chosen;
+  if (B.eStats.current_hp < 25) {
+    chosen = atks.find(a => a.effect === "heal") ||
+             atks.find(a => a.effect === "def_up") ||
+             atks.reduce((best, a) => (a.power||0) > (best.power||0) ? a : best, atks[0]);
+  } else {
+    const w = atks.map(a => a.type === "damage" ? 3 : 1);
+    let r = Math.random() * w.reduce((s,x)=>s+x,0);
+    chosen = atks[0];
+    for (let i = 0; i < atks.length; i++) { r -= w[i]; if (r <= 0) { chosen = atks[i]; break; } }
+  }
+  await executeMove(chosen, "enemy");
+}
+
+// ── Execute move ──────────────────────────────────────────────
+async function executeMove(atk, side) {
+  const isP      = side === "player";
+  const attName  = isP ? B.pd.name : B.ed.name;
+  const atkStats = isP ? B.pStats  : B.eStats;
+  const defStats = isP ? B.eStats  : B.pStats;
+  const atkSt    = isP ? B.pStatus : B.eStatus;
+  const defSt    = isP ? B.eStatus : B.pStatus;
+  const defName  = isP ? B.ed.name : B.pd.name;
+  const logCls   = isP ? "player-action" : "enemy-action";
+  const atkSpr   = isP ? "p-sprite" : "e-sprite";
+  const defSpr   = isP ? "e-sprite" : "p-sprite";
+
+  // Accuracy check
+  const acc   = (atk.accuracy / 100) * (atkSt.accuracy_down ? 0.65 : 1) / (defSt.evasion_up ? 1.35 : 1);
+  if (Math.random() > acc) {
+    logMsg(`${attName} usou ${atk.name}... mas errou!`, logCls);
+    animSprite(atkSpr, "attack-anim"); await sleep(400); return;
+  }
+  if (defSt.invincible) {
+    logMsg(`${attName} usou ${atk.name}, mas ${defName} está etéreo — sem efeito!`, logCls); return;
+  }
+
+  animSprite(atkSpr, "attack-anim"); await sleep(300);
+
+  if (atk.type === "damage") {
+    const atkMult = 1 + (atkSt.atk_up?0.3:0) + (atkSt.all_up?0.2:0) - (atkSt.atk_down?0.2:0);
+    const defMult = 1 + (defSt.def_up?0.35:0) - (defSt.def_down?0.3:0);
+    const effAtk  = Math.max(1, atkStats.atk * atkMult);
+    const effDef  = Math.max(1, defStats.def * defMult);
+    const crit    = Math.random() < 0.1;
+    let dmg = Math.round((atk.power * effAtk / (effAtk + effDef)) * (0.85 + Math.random() * 0.3));
+    if (crit) dmg = Math.round(dmg * 1.5);
+
+    // Curse self-damage
+    if (atkSt.curse) {
+      atkStats.current_hp = Math.max(0, atkStats.current_hp - 15);
+      logMsg(`👑 A maldição machuca ${attName} em 15 ao atacar!`, "effect-action");
+    }
+    // Reflect
+    if (defSt.reflect) {
+      const ref = Math.round(dmg * 0.3);
+      atkStats.current_hp = Math.max(0, atkStats.current_hp - ref);
+      logMsg(`🪞 ${defName} refletiu ${ref} de dano!`, "effect-action");
+    }
+
+    defStats.current_hp = Math.max(0, defStats.current_hp - dmg);
+    updateHPBars();
+    animSprite(defSpr, "shake");
+    logMsg(`${attName} usou ${atk.name} — ${dmg} de dano!${crit?" 💥 CRÍTICO!":""}`, logCls);
+
+  } else {
+    applyEffect(atk, side, attName, defName, atkStats, defStats, atkSt, defSt);
+  }
+  await sleep(500);
+}
+
+// ── Apply effect ──────────────────────────────────────────────
+function applyEffect(atk, side, attName, defName, atkStats, defStats, atkSt, defSt) {
+  const healAmt = { regeneracao:20, cura_solar:25, cura_natureza:35 };
+  switch (atk.effect) {
+    case "sleep":
+      defSt.sleep = 2;
+      logMsg(`😴 ${defName} adormeceu por 2 turnos!`, "effect-action"); break;
+    case "burn":
+      defSt.burn = { turns:3, dmg: atk.id==="carvao_ardente"?8:10 };
+      logMsg(`🔥 ${defName} está queimando! (${defSt.burn.dmg} HP/turno)`, "effect-action"); break;
+    case "poison":
+      defSt.poison = { turns:3, dmg:15 };
+      logMsg(`☠️ ${defName} foi envenenado! (15 HP/turno)`, "effect-action"); break;
+    case "paralyze":
+      defSt.paralyze = true;
+      logMsg(`⚡ ${defName} está paralisado!`, "effect-action"); break;
+    case "freeze":
+      defSt.freeze = true;
+      logMsg(`❄️ ${defName} foi congelado por 1 turno!`, "effect-action"); break;
+    case "confuse":
+      defSt.confuse = true;
+      logMsg(`🌀 ${defName} está confuso! Pode se atacar.`, "effect-action"); break;
+    case "heal": {
+      const hp = healAmt[atk.id] || 20;
+      atkStats.current_hp = Math.min(100, atkStats.current_hp + hp);
+      logMsg(`💚 ${attName} recuperou ${hp} HP!`, "effect-action");
+      updateHPBars(); break;
+    }
+    case "atk_up":   atkSt.atk_up=2;   logMsg(`⬆ ATK de ${attName} aumentou!`,"effect-action"); break;
+    case "atk_down": defSt.atk_down=2; logMsg(`⬇ ATK de ${defName} caiu!`,"effect-action"); break;
+    case "def_up":   atkSt.def_up=2;   logMsg(`🛡 DEF de ${attName} aumentou!`,"effect-action"); break;
+    case "def_down": defSt.def_down=2; logMsg(`💢 DEF de ${defName} caiu!`,"effect-action"); break;
+    case "spd_up":   atkSt.spd_up=2;   logMsg(`💨 VEL de ${attName} aumentou!`,"effect-action"); break;
+    case "spd_down": defSt.spd_down=2; logMsg(`🐢 VEL de ${defName} caiu!`,"effect-action"); break;
+    case "evasion_up":   atkSt.evasion_up=2;   logMsg(`👁 Esquiva de ${attName} aumentou!`,"effect-action"); break;
+    case "accuracy_down":defSt.accuracy_down=2;logMsg(`🌫 Precisão de ${defName} caiu!`,"effect-action"); break;
+    case "reflect":  atkSt.reflect=2;  logMsg(`🪞 ${attName} ativou o Escudo Espelhado!`,"effect-action"); break;
+    case "curse":    defSt.curse={turns:3};logMsg(`👑 ${defName} foi amaldiçoado!`,"effect-action"); break;
+    case "all_up":   atkSt.all_up=3;   logMsg(`✨ SOBERANIA — todos os atributos de ${attName} subiram por 3 turnos!`,"system"); break;
+    case "invincible":
+      atkSt.invincible=true;
+      atkStats.current_hp=Math.min(100,atkStats.current_hp+20);
+      logMsg(`🌌 FORMA ETÉREA — ${attName} é intangível e recuperou 20 HP!`,"system");
+      updateHPBars(); break;
+  }
+  updateStatusBadges();
+}
+
+// ── Tick DoT ──────────────────────────────────────────────────
+async function tickDots() {
+  for (const [side, stats, status, name, spr] of [
+    ["player", B.pStats, B.pStatus, B.pd.name, "p-sprite"],
+    ["enemy",  B.eStats, B.eStatus, B.ed.name, "e-sprite"],
+  ]) {
+    if (status.burn) {
+      stats.current_hp = Math.max(0, stats.current_hp - status.burn.dmg);
+      logMsg(`🔥 ${name} sofreu ${status.burn.dmg} por queimadura.`, "effect-action");
+      animSprite(spr, "shake"); updateHPBars();
+      if (--status.burn.turns <= 0) { delete status.burn; logMsg(`${name} se recuperou da queimadura.`, "effect-action"); }
+    }
+    if (status.poison) {
+      stats.current_hp = Math.max(0, stats.current_hp - status.poison.dmg);
+      logMsg(`☠️ ${name} sofreu ${status.poison.dmg} por veneno.`, "effect-action");
+      animSprite(spr, "shake"); updateHPBars();
+      if (--status.poison.turns <= 0) { delete status.poison; logMsg(`${name} expeliu o veneno.`, "effect-action"); }
+    }
+    if (status.sleep > 0) {
+      if (--status.sleep <= 0) { delete status.sleep; logMsg(`${name} acordou!`, "effect-action"); }
+    }
+    if (status.curse) {
+      if (--status.curse.turns <= 0) { delete status.curse; logMsg(`A maldição sobre ${name} se dissipou.`, "effect-action"); }
+    }
+    if (status.invincible) delete status.invincible;
+    for (const k of ["atk_up","atk_down","def_up","def_down","spd_up","spd_down","evasion_up","accuracy_down","all_up","reflect"]) {
+      if (typeof status[k] === "number" && --status[k] <= 0) delete status[k];
+    }
+    await sleep(150);
+  }
+  updateStatusBadges();
+}
+
+// ── Check end ─────────────────────────────────────────────────
+function checkEnd() {
+  const pDead = B.pStats.current_hp <= 0;
+  const eDead = B.eStats.current_hp <= 0;
+  if (pDead || eDead) {
+    const result = eDead && !pDead ? "win" : pDead && !eDead ? "lose" : "draw";
+    endBattle(result);
+    return true;
+  }
+  return false;
+}
+
+function endBattle(result) {
+  setMovesEnabled(false);
+  const xpMap = { win:80, lose:20, draw:40 };
+  const xp = xpMap[result];
+  const lvlResult = saveAddXp(B.myId, xp);
+  saveBattle(B.myId, B.enemyId, result, xp);
+  G.save = saveLoad();
+  showResult(result, xp, lvlResult);
+}
+
+function showResult(result, xp, lvlResult) {
+  const icons  = { win:"🏆", lose:"💀", draw:"🤝" };
+  const titles = { win:"VITÓRIA!", lose:"DERROTA", draw:"EMPATE" };
+  const colors = { win:"#90c040", lose:"#D85A30", draw:"#d4a740" };
+  const subs   = { win:`${B.pd.name} venceu a batalha!`, lose:`${B.pd.name} foi derrotado...`, draw:"Ambos caíram ao mesmo tempo!" };
+
+  document.getElementById("result-icon").textContent = icons[result];
+  const t = document.getElementById("result-title");
+  t.textContent = titles[result]; t.style.color = colors[result];
+  document.getElementById("result-sub").textContent = subs[result];
+  let xpLine = `+${xp} XP`;
+  if (lvlResult?.leveledUp) xpLine += ` · 🎉 SUBIU PARA NÍVEL ${lvlResult.level}!`;
+  document.getElementById("result-xp").textContent = xpLine;
+  document.getElementById("result-overlay").classList.add("open");
+}
+
+function closeResult() {
+  document.getElementById("result-overlay").classList.remove("open");
+  showScreen("screen-main");
+  switchTab("collection");
+  renderCollection();
+  populateBattleSelects();
+}
+
+function fleeBattle() {
+  if (confirm("Deseja fugir? Receberá XP mínimo.")) endBattle("lose");
+}
+
+// ── HP bars ───────────────────────────────────────────────────
+function updateHPBars() {
+  const p = Math.max(0, B.pStats.current_hp);
+  const e = Math.max(0, B.eStats.current_hp);
+  document.getElementById("p-hp-fill").style.width = p + "%";
+  document.getElementById("e-hp-fill").style.width = e + "%";
+  document.getElementById("p-hp-text").textContent = `${p}/100`;
+  document.getElementById("e-hp-text").textContent = `${e}/100`;
+  document.getElementById("p-hp-fill").style.background = p>50?"#378ADD":p>25?"#BA7517":"#D85A30";
+  document.getElementById("e-hp-fill").style.background = e>50?"#D85A30":e>25?"#BA7517":"#639922";
+}
+
+// ── Status badges ─────────────────────────────────────────────
+const STATUS_ICONS = {
+  burn:"🔥",poison:"☠️",sleep:"😴",paralyze:"⚡",freeze:"❄️",
+  confuse:"🌀",curse:"👑",invincible:"🌌",
+  atk_up:"⬆ATK",def_up:"⬆DEF",spd_up:"⬆VEL",
+  atk_down:"⬇ATK",def_down:"⬇DEF",spd_down:"⬇VEL",
+  evasion_up:"👁",accuracy_down:"🌫",reflect:"🪞",all_up:"✨",
+};
+
+function updateStatusBadges() {
+  const render = (id, st) => {
+    document.getElementById(id).innerHTML = Object.keys(st)
+      .filter(k => st[k] && STATUS_ICONS[k])
+      .map(k => `<span class="status-badge">${STATUS_ICONS[k]}</span>`).join("");
+  };
+  render("p-status", B.pStatus);
+  render("e-status", B.eStatus);
+}
+
+// ── Battle log ────────────────────────────────────────────────
+function logMsg(msg, cls="") {
+  const log = document.getElementById("battle-log");
+  const d = document.createElement("div");
+  d.className = "log-entry " + cls;
+  d.textContent = msg;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+function clearLog() { document.getElementById("battle-log").innerHTML = ""; }
+
+// ── Sprite animation ──────────────────────────────────────────
+function animSprite(id, cls) {
+  const el = document.getElementById(id);
+  el.classList.remove("shake","attack-anim");
+  void el.offsetWidth;
+  el.classList.add(cls);
+  setTimeout(()=>el.classList.remove(cls), 400);
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// Override updateFightBtn to NOT use disabled attribute - use CSS class instead
+function updateFightBtn() {
+  const btn = document.getElementById("btn-fight");
+  const ready = !!(_myDragonId && _enemyDragonId);
+  btn.style.opacity = ready ? "1" : "0.4";
+  btn.style.cursor = ready ? "pointer" : "not-allowed";
+  btn._ready = ready;
+}
+
+// Override startBattle to check _ready flag instead of disabled
+const _origStartBattle = startBattle;
+window.startBattle = function() {
+  const btn = document.getElementById("btn-fight");
+  if (!btn._ready) return;
+  _origStartBattle();
+};
+</script>
+</body>
+</html>
